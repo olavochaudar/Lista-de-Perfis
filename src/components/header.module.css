@@ -1,0 +1,89 @@
+.header {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  transition: background 300ms ease, padding 200ms ease, box-shadow 200ms ease;
+}
+
+.scrolled {
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  padding: 0.75rem 1.5rem;
+}
+
+.title {
+  font-size: 1.25rem;
+  color: #4a148c;
+  margin: 0;
+  font-weight: 700;
+}
+
+.nav {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.navItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: #4a148c;
+  font-weight: 600;
+  position: relative;
+  padding: 0.25rem 0.25rem;
+  transition: color 180ms ease, transform 200ms ease;
+}
+
+.navItem:hover {
+  color: #8e44ad;
+  transform: translateY(-2px);
+  cursor: pointer;
+}
+
+/* icon inside link (react-icons renders svg) */
+.navItem svg {
+  font-size: 1.1rem;
+  transition: transform 260ms cubic-bezier(.2,.9,.3,1);
+}
+
+.navItem:hover svg {
+  transform: scale(1.08) rotate(6deg);
+}
+
+/* animated underline */
+.navItem::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg,#8e44ad,#4a148c);
+  transition: width 260ms ease;
+}
+
+.navItem:hover::after {
+  width: 100%;
+}
+
+/* Responsive: collapse spacing on small screens */
+@media (max-width: 640px) {
+  .header {
+    padding: 0.75rem 1rem;
+  }
+  .nav {
+    gap: 0.75rem;
+  }
+  .title {
+    font-size: 1rem;
+  }
+}
